@@ -1,0 +1,10 @@
+schema_version = "1.0.0"
+id = "draw_mouths"
+version = "1.0.0"
+name = "Draw Mouths"
+tagline = "Draw 2D-style mouths on a 3D face and make them talk"
+maintainer = "Space Clottey"
+type = "add-on"
+blender_version_min = "5.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+tags = ["Animation", "Rigging"]
