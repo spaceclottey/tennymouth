@@ -1,4 +1,4 @@
-"""Run with: blender -b --factory-startup --python-exit-code 1 --python tests/test_draw_mouths.py"""
+"""Run with: blender -b --factory-startup --python-exit-code 1 --python tests/test_tennymouth.py"""
 
 import math
 import sys
@@ -9,9 +9,9 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import draw_mouths as dm
+import tennymouth as tm
 
-dm.register()
+tm.register()
 
 
 def oval(w, h, z=1.0, n=60):
@@ -69,14 +69,14 @@ select(face, rig)
 scene.cursor.location = (0, -0.5, 1)
 assert bpy.ops.mouthflaps.setup(head_bone="head") == {"FINISHED"}
 assert rig.data.bones["mouth"].parent.name == "head"
-assert dm.active_rig(bpy.context) == rig
+assert tm.active_rig(bpy.context) == rig
 assert showing(rig, 1) == set(), "slot 0 should be blank"
 
 # Drawn mouths
 scene.frame_set(1)
-a = dm.make_clay_mouth(rig, oval(0.10, 0.04), dm.next_free_slot(rig))["mouth_slot"]
+a = tm.make_clay_mouth(rig, oval(0.10, 0.04), tm.next_free_slot(rig))["mouth_slot"]
 scene.frame_set(20)
-b = dm.make_clay_mouth(rig, line(0.08), dm.next_free_slot(rig), closed_loop=False)["mouth_slot"]
+b = tm.make_clay_mouth(rig, line(0.08), tm.next_free_slot(rig), closed_loop=False)["mouth_slot"]
 assert (a, b) == (1, 2)
 assert showing(rig, 5) == {a} and showing(rig, 25) == {b}
 
@@ -100,8 +100,8 @@ for role, points in {
     "wide": oval(0.09, 0.07),
     "closed": line(0.08),
 }.items():
-    dm.save_generic_flap(rig, points, role)
-assert len(dm.generic_flaps(rig)) == 4
+    tm.save_generic_flap(rig, points, role)
+assert len(tm.generic_flaps(rig)) == 4
 
 # Talking over a cut between two drawn mouths
 talk(10, 40)
@@ -136,15 +136,15 @@ with tempfile.TemporaryDirectory() as tmp:
     lib = str(Path(tmp) / "hero.blend")
     bpy.ops.wm.save_as_mainfile(filepath=lib)
     bpy.ops.wm.read_homefile(use_empty=True, use_factory_startup=True)
-    dm_scene = bpy.context.scene
+    shot_scene = bpy.context.scene
     with bpy.data.libraries.load(lib, link=True) as (src, dst):
         dst.collections = ["HERO"]
-    dst.collections[0].override_hierarchy_create(dm_scene, bpy.context.view_layer)
-    shot = next(o for o in dm_scene.objects if o.type == "ARMATURE")
+    dst.collections[0].override_hierarchy_create(shot_scene, bpy.context.view_layer)
+    shot = next(o for o in shot_scene.objects if o.type == "ARMATURE")
     assert shot.override_library
     bpy.context.view_layer.objects.active = shot
-    dm_scene.frame_set(1)
-    s = dm.make_clay_mouth(shot, oval(0.10, 0.05), dm.next_free_slot(shot))["mouth_slot"]
+    shot_scene.frame_set(1)
+    s = tm.make_clay_mouth(shot, oval(0.10, 0.05), tm.next_free_slot(shot))["mouth_slot"]
     assert showing(shot, 3) == {s}
     talk(10, 30)
     seen = [showing(shot, f) for f in range(1, 40)]
@@ -158,5 +158,5 @@ with tempfile.TemporaryDirectory() as tmp:
     assert [showing(shot, f) for f in range(1, 40)] == seen
     bpy.ops.wm.read_homefile(use_empty=True, use_factory_startup=True)
 
-dm.unregister()
+tm.unregister()
 print("ALL OK")

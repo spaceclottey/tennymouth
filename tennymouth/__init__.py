@@ -1,4 +1,4 @@
-"""Draw Mouths: draw 2D-style mouths straight onto a 3D face, then generate talking
+"""Tennymouth: draw 2D-style mouths straight onto a 3D face, then generate talking
 flaps fitted to whichever mouth is showing.
 """
 
@@ -1521,14 +1521,14 @@ class MOUTHFLAPS_PG_talk_settings(bpy.types.PropertyGroup):
     )
 
 
-class DrawMouthsPanel:
+class TennymouthPanel:
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Mouths"
 
 
-class VIEW3D_PT_mouthflaps(DrawMouthsPanel, bpy.types.Panel):
-    bl_label = "Draw Mouths"
+class VIEW3D_PT_mouthflaps(TennymouthPanel, bpy.types.Panel):
+    bl_label = "Tennymouth"
     bl_idname = "VIEW3D_PT_mouthflaps"
 
     def draw(self, context):
@@ -1556,7 +1556,7 @@ class VIEW3D_PT_mouthflaps(DrawMouthsPanel, bpy.types.Panel):
             l.prop(r, '["mouth_thickness"]', text="Thickness (new mouths)")
 
 
-class VIEW3D_PT_mouthflaps_shapes(DrawMouthsPanel, bpy.types.Panel):
+class VIEW3D_PT_mouthflaps_shapes(TennymouthPanel, bpy.types.Panel):
     bl_label = "Talking shapes"
     bl_parent_id = "VIEW3D_PT_mouthflaps"
     bl_options = {"DEFAULT_CLOSED"}
@@ -1584,7 +1584,7 @@ class VIEW3D_PT_mouthflaps_shapes(DrawMouthsPanel, bpy.types.Panel):
             op.replace = False
 
 
-class VIEW3D_PT_mouthflaps_talk(DrawMouthsPanel, bpy.types.Panel):
+class VIEW3D_PT_mouthflaps_talk(TennymouthPanel, bpy.types.Panel):
     bl_label = "Talking"
     bl_parent_id = "VIEW3D_PT_mouthflaps"
 

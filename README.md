@@ -1,10 +1,10 @@
-# Draw Mouths
+# Tennymouth
 
-A Blender add-on for drawing 2D-style mouths straight onto a 3D character's face, then making them talk.
+Draw 2D mouths on 3D characters in Blender, then make them talk.
 
-I built it for [Human Access](https://humanaccess.tv), an animated show, so our animators could draw the exact mouth a pose needed instead of picking from a fixed set.
+I built it for [Human Access](https://humanaccess.tv), an animated show, so our animators could draw the exact mouth a pose needed instead of picking from a fixed set. It's named after Tenny, the character below.
 
-![Tenny from Human Access with a drawn smile, next to the Draw Mouths panel](images/panel.png)
+![Tenny from Human Access with a drawn smile, next to the Tennymouth panel](images/panel.png)
 
 - **Draw a mouth.** Drag an outline over the face. It gets smoothed, filled black, given a rounded rim, fitted to the surface of the face, and keyed on the current frame.
 - **Make it talk.** Mark where a line of dialogue starts and stops. The add-on generates mouth flaps sized and tilted to match the mouth you drew, and keeps returning to that drawing so the expression survives the talking.
@@ -15,7 +15,7 @@ I built it for [Human Access](https://humanaccess.tv), an animated show, so our 
 
 Needs Blender 5.2 or newer.
 
-1. Zip the `draw_mouths` folder.
+1. Zip the `tennymouth` folder.
 2. In Blender: Edit > Preferences > Add-ons > arrow menu > Install from Disk, and pick the zip.
 
 The panel is in the 3D view's sidebar (`N`), under **Mouths**.
@@ -51,5 +51,5 @@ Draw the talking shapes in the character's own file, then link it into a shot an
 ## Tests
 
 ```bash
-blender -b --factory-startup --python-exit-code 1 --python tests/test_draw_mouths.py
+blender -b --factory-startup --python-exit-code 1 --python tests/test_tennymouth.py
 ```
